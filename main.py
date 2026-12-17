@@ -5,10 +5,10 @@ import os
 from pathlib import Path
 
 FORMULA = (
-    "Formula: [their name] + [one specific thing you noticed] + "
-    "[a tiny question]. Example: 'Maya — your checkout lost me at "
-    "step two. Want the 30-second fix?' Specific beats clever: "
-    "it proves a human looked before asking for a minute."
+    "Formula: [name] + [one specific thing you noticed] + [tiny "
+    "question]. Example: 'Maya — your checkout lost me at step two. "
+    "Want the 30-second fix?' Specific beats clever: it proves a "
+    "human looked first."
 )
 
 
