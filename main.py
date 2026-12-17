@@ -1,20 +1,31 @@
 #!/usr/bin/env python3
-"""Write the cold-email subject-line formula entry to /output/entry.txt."""
-import os
+"""Print a cold-email subject-line formula that earns the open."""
 
-ENTRY = (
-    "Formula: [Name], [Company]'s [specific problem] costs ~[amount]/mo "
-    "\u2014 [peer company] fixed it in [timeframe]\n"
-    "Example: Maya, Northwind's 38% checkout drop-off costs ~$8.4k/mo "
-    "\u2014 Fernwood fixed it in 14 days"
+import os
+from pathlib import Path
+
+FORMULA = (
+    "Formula: [their name] + [one specific thing you noticed] + "
+    "[a tiny question]. Example: 'Maya — your checkout lost me at "
+    "step two. Want the 30-second fix?' Specific beats clever: "
+    "it proves a human looked before asking for a minute."
 )
 
 
+def output_path() -> Path:
+    override = os.environ.get("ENTRY_OUTPUT") or os.environ.get("OUTPUT_DIR")
+    if override:
+        path = Path(override)
+        return path if path.suffix else path / "entry.txt"
+    return Path("/output/entry.txt")
+
+
 def main() -> None:
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    target = output_path()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(FORMULA + "\n", encoding="utf-8")
+    assert len(FORMULA) <= 280 and len(FORMULA.split()) < 40
+    print(f"wrote {len(FORMULA)} chars, {len(FORMULA.split())} words to {target}")
 
 
 if __name__ == "__main__":
